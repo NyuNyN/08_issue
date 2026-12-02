@@ -21,7 +21,6 @@ def janken_play():
     name = request.form.get("name")
     if not name:
         name = "名無しさん"
-
     hand = request.form.get("hand", None)
 
     # <input type="checkbox" id="is_settai" name="settai">
@@ -31,6 +30,7 @@ def janken_play():
     if is_settai:
         # 接待モード：後出しでもグーを出したことにする
         if hand is None:
+            hand = "rock"
         # プレイヤーの手に必ず負ける手をCPUに出させる
         lose_hand = {"rock": "scissor", "scissor": "paper", "paper": "rock"}
         cpu = lose_hand[hand]
