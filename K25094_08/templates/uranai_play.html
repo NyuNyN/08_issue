@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>占い - 結果</title>
+  <title>おみくじ占い - 結果</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
 </head>
 <body>
   <main class="omikuji">
-    <h1>占い</h1>
+    <h1>おみくじ占い</h1>
     {% if not is_error %}
     <p class="profile">{{ name }} 殿（{{ birthday }}生）</p>
     {% endif %}
