@@ -1,0 +1,167 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  font-size: 16pt;
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', serif;
+  font-feature-settings: "palt";
+  --shu: #c0392b;
+  --shu-dark: #8e2318;
+  --washi: #fbf6ea;
+  --sumi: #2b2622;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  color: var(--sumi);
+  /* 朱色の地に、うっすら斜めの模様 */
+  background-color: var(--shu-dark);
+  background-image: repeating-linear-gradient(45deg,
+    rgba(255, 255, 255, 0.04) 0 10px, transparent 10px 20px);
+}
+
+/* おみくじの紙 */
+.omikuji {
+  width: 100%;
+  max-width: 26rem;
+  padding: 1.5rem 2rem 2rem;
+  background: var(--washi);
+  border: 3px solid var(--shu);
+  outline: 1px solid var(--shu);
+  outline-offset: -10px;
+  border-radius: 0.3rem;
+  box-shadow: rgba(0, 0, 0, 0.35) 0 15px 40px -10px;
+}
+
+h1 {
+  margin-bottom: 1.2rem;
+  text-align: center;
+  font-size: 1.8rem;
+  letter-spacing: 0.6rem;
+  color: var(--shu);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  background: #fff;
+  border: 2px solid var(--sumi);
+  border-radius: 0.3rem;
+}
+
+.field label {
+  flex: 0 0 5rem;
+  padding: 0.5rem 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--washi);
+  background: var(--sumi);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+  font: inherit;
+  border: none;
+  background: transparent;
+}
+
+.field input:focus {
+  outline: none;
+}
+
+.field:focus-within {
+  border-color: var(--shu);
+}
+
+.field:focus-within label {
+  background: var(--shu);
+}
+
+/* ボタンは中央に小さめに置く */
+.actions {
+  margin-top: 1.2rem;
+  text-align: center;
+}
+
+button {
+  min-width: 9rem;
+  padding: 0.5rem 1.5rem;
+  font: inherit;
+  font-weight: bold;
+  letter-spacing: 0.3rem;
+  color: #fff;
+  background: var(--shu);
+  border: 2px solid var(--shu-dark);
+  border-radius: 0.3rem;
+  box-shadow: 0 4px 0 var(--shu-dark);
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d1473a;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.back {
+  margin-top: 1rem;
+  font-size: 0.7rem;
+}
+
+.back a {
+  color: var(--washi);
+}
+
+/* ===== 結果画面 ===== */
+.profile {
+  margin-bottom: 0.8rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+.slip {
+  width: 8rem;
+  margin: 0 auto 1rem;
+  padding: 1rem 0 0.8rem;
+  text-align: center;
+  background: #fff;
+  border: 2px solid var(--shu);
+}
+
+.fortune {
+  writing-mode: vertical-rl;  
+  margin: 0 auto;
+  font-size: 2.6rem;
+  font-weight: bold;
+  letter-spacing: 0.4rem;
+  color: var(--shu);
+}
+
+.rank {
+  margin-top: 0.6rem;
+  font-size: 0.7rem;
+}
+
+.message {
+  text-align: center;
+  line-height: 1.8;
+}
+
+.rank5 { border-color: #c9a227; background: #fff8dc; }
+.rank5 .fortune { color: #b8860b; }
+.rank1 { border-color: #555; }
+.rank1 .fortune { color: #333; }

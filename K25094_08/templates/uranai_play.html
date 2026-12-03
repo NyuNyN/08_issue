@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>おみくじ占い - 結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main class="omikuji">
+    <h1>おみくじ占い</h1>
+    {% if not is_error %}
+    <p class="profile">{{ name }} 殿（{{ birthday }}生）</p>
+    {% endif %}
+    <div class="slip rank{{ uranai_rank }}">
+      <p class="fortune">{{ title }}</p>
+      <p class="rank">運勢 {{ uranai_rank }}</p>
+    </div>
+    <p class="message">{{ message }}</p>
+    <p class="actions">
+      <button type="button" onclick="window.history.back(); return false;">もう一度</button>
+    </p>
+  </main>
+  <p class="back"><a href="/">トップへ戻る</a></p>
+</body>
+</html>
