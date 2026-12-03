@@ -21,14 +21,25 @@ def janken_play():
     name = request.form.get("name")
     if not name:
         name = "名無しさん"
-
-    # <input type="radio" id="hand_rock" value="rock" name="hand">
-    # <input type="radio" id="hand_scissor" value="scissor" name="hand">
-    # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None)
 
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # <input type="checkbox" id="is_settai" name="settai">
+    # チェックありのときは "on" が送られ、チェックなしのときはキー自体が送られない（None）
+    is_settai = request.form.get("settai") is not None
+
+    if is_settai:
+        # 接待モード：後出しでもグーを出したことにする
+        if hand is None:
+            hand = "rock"
+        # プレイヤーの手に必ず負ける手をCPUに出させる
+        lose_hand = {"rock": "scissor", "scissor": "paper", "paper": "rock"}
+        cpu = lose_hand[hand]
+    else:
+        # リストの中からランダムに選ぶ
+        cpu = random.choice(["rock", "scissor", "paper"])
+
+    # プレイヤーが勝ったかどうか（結果メッセージを赤くするために使う）
+    is_win = False
 
     # じゃんけん処理
     if hand == cpu:
@@ -37,16 +48,19 @@ def janken_play():
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -57,7 +71,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win)
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
